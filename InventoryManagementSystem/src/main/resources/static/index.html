@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Inventory System</h2>
+
+            <ul>
+                <li class="active">Dashboard</li>
+                <li>Products</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <h1>Dashboard</h1>
+                <p>Welcome to Inventory Management System</p>
+            </header>
+
+            <!-- Dashboard Cards -->
+            <section class="dashboard-cards">
+
+                <div class="card">
+                    <h3>Total Products</h3>
+                    <h2 id="totalProducts">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Stock</h3>
+                    <h2 id="totalStock">0</h2>
+                </div>
+
+            </section>
+
+            <!-- Product Management -->
+            <section class="product-section">
+
+                <div class="section-header">
+                    <h2>Product Management</h2>
+
+                    <button id="addProductBtn">
+                        + Add Product
+                    </button>
+                </div>
+
+                <!-- Product Form -->
+                <form id="productForm" class="product-form">
+
+                    <input type="hidden" id="productId">
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Product Name"
+                           required>
+
+                    <input type="text"
+                           id="description"
+                           placeholder="Description">
+
+                    <input type="number"
+                           id="price"
+                           placeholder="Price"
+                           min="0.01"
+                           step="0.01"
+                           required>
+
+                    <input type="number"
+                           id="quantity"
+                           placeholder="Quantity"
+                           min="0"
+                           required>
+
+                    <button type="submit" id="saveBtn">
+                        Save Product
+                    </button>
+
+                    <button type="button" id="cancelBtn">
+                        Cancel
+                    </button>
+
+                </form>
+
+                <!-- Search -->
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search products...">
+
+                <!-- Product Table -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productTableBody">
+                        <!-- Products will appear here -->
+                    </tbody>
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
